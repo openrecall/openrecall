@@ -14,6 +14,8 @@ Join our [Discord](https://discord.gg/RzvCYRgUkx) and/or [Telegram](https://t.me
 
 OpenRecall is a fully open-source, privacy-first alternative to proprietary solutions like Microsoft's Windows Recall or Limitless' Rewind.ai. With OpenRecall, you can easily access your digital history, enhancing your memory and productivity without compromising your privacy.
 
+### Microsoft Windows Recall is not a Reverse RDP Capture, however this doesn't mean they won't be able to conduct background searches on your computer to query the stuff _they_ are interested in (say, so-called "thought crimes" or political opposition), wasting your precious CPU and GPU time and increasing electricity bill while doing that.
+
 ## What does it do?
 
 OpenRecall captures your digital history through regularly taken snapshots, which are essentially screenshots. The text and images within these screenshots are analyzed and made searchable, allowing you to quickly find specific information by typing relevant keywords into OpenRecall. You can also manually scroll back through your history to revisit past activities.
@@ -51,13 +53,13 @@ OpenRecall offers several key advantages over closed-source alternatives:
 
 
 
-| Feature          | OpenRecall                    | Windows Recall                                  | Rewind.ai                              |
+| Feature          | OpenRecall                    | Windows Recall                                   | Rewind.ai                              |
 |------------------|-------------------------------|--------------------------------------------------|----------------------------------------|
 | Transparency     | Open-source                   | Closed-source                                    | Closed-source                          |
 | Supported Hardware | All                         | Copilot+ certified Windows hardware              | M1/M2 Apple Silicon                    |
-| OS Support       | Windows, macOS, Linux         | Windows                                          | macOS                                  |
-| Privacy          | On-device, self-hosted        | Microsoft's privacy policy applies               | Connected to ChatGPT                   |
-| Cost             | Free                          | Part of Windows 11 (requires specialized hardware) | Monthly subscription                   |
+| OS Support       | Windows, macOS, Linux         | Windows 11+                                      | macOS                                  |
+| Privacy          | On-device, self-hosted        | On-device, self-hosted                           | Connected to ChatGPT                   |
+| Cost             | Free                          | Part of Windows (requires specialized hardware)  | Monthly subscription                   |
 
 ## Quick links
 - [Roadmap](https://github.com/orgs/openrecall/projects/2) and you can [vote for your favorite features](https://github.com/openrecall/openrecall/discussions/9#discussion-6775473)
