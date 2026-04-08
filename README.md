@@ -42,6 +42,49 @@ OpenRecall offers several key advantages over closed-source alternatives:
 - **Semantic Search**: Advanced local OCR interprets your history, providing robust semantic search capabilities.
 - **Full Control Over Storage**: Your data is stored locally, giving you complete control over its management and security.
 
+## Embedding Backend
+
+- OpenRecall can generate text embeddings for search using an optional
+  `sentence-transformers` backend.
+- By default, the app attempts a local `sentence-transformers` model and falls
+  back to a deterministic local vectorizer if that dependency is unavailable.
+- To force the local fallback path for lighter/isolated installs, set:
+
+```bash
+export OPENRECALL_EMBEDDING_BACKEND=local
+```
+
+- To avoid optional model downloads entirely, install OpenRecall without the
+  embedding extras (recommended for CPU-only or constrained environments).
+  If you want higher-quality semantic recall, install the optional
+  dependency set.
+
+```bash
+pip install .
+pip install .[embeddings]
+```
+
+## Optional ITIR MCP bridge
+
+Within `ITIR-suite`, OpenRecall can also hand bounded capture observations to
+the suite-level `itir-mcp` contract for deterministic comparison/coherence
+analysis.
+
+- local OCR, screenshot capture, and image similarity remain OpenRecall-owned
+- comparison/coherence semantics can be delegated to `itir.compare_observations`
+  and `itir.score_coherence`
+- MCP is the canonical tool contract; the current local Python client uses the
+  `itir-mcp --bridge` JSON transport as its concrete invocation path
+- the public comparison helpers consume the guarded `safe_call` path and return a
+  bounded policy hint (`status_explanation` + `policy_hint`) with any
+  verification outcome
+- verified outcomes keep the previous `itir.compare_observations` behavior
+  (result payload present and used as before)
+- rejected/abstained outcomes now return an explicit non-judgmental signal instead
+  of raising through OpenRecall APIs
+- this keeps one canonical comparison contract across OpenRecall and
+  WorldMonitor instead of duplicating comparison logic in each producer
+
 <p align="center">
   <img src="images/lisa_rewind.webp" alt="Lisa Rewind" width="400">
 </p>
@@ -122,4 +165,3 @@ mail@datatalk.be
 ## License
 
 OpenRecall is released under the [AGPLv3](https://opensource.org/licenses/AGPL-3.0), ensuring that it remains open and accessible to everyone.
-
