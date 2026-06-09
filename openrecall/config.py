@@ -2,7 +2,7 @@ import os
 import sys
 import argparse
 
-parser = argparse.ArgumentParser(description="OpenRecall")
+parser = argparse.ArgumentParser(description="OpenRecall", add_help=False)
 
 parser.add_argument(
     "--storage-path",
@@ -17,7 +17,15 @@ parser.add_argument(
     default=False,
 )
 
-args = parser.parse_args()
+parser.add_argument(
+    "--capture-only",
+    action="store_true",
+    help="Capture screenshots without running OCR or embeddings in the live loop",
+    default=False,
+)
+
+# Avoid parsing CLI args at import time (breaks pytest collection).
+args, _unknown = parser.parse_known_args()
 
 
 def get_appdata_folder(app_name="openrecall"):

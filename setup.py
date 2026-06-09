@@ -8,35 +8,33 @@ with io.open("README.md", "r", encoding="utf-8") as f:
     long_description = f.read()
 
 install_requires = [
-    "Flask==3.0.3",
-    "numpy==1.26.4",
-    "mss==9.0.1",
-    "sentence-transformers==3.0.0",
-    "torch==2.8.0",
-    "torchvision==0.17.0",
-    "shapely==2.0.4",
-    "h5py==3.11.0",
-    "rapidfuzz==3.9.3",
-    "Pillow==10.3.0",
+    "Flask",
+    "numpy",
+    "mss",
+    "torch",
+    "torchvision",
+    "shapely",
+    "h5py",
+    "rapidfuzz",
+    "Pillow",
 ]
 
 # Define OS-specific dependencies
 extras_require = {
     "windows": ["pywin32", "psutil"],
-    "macos": ["pyobjc==10.3"],
     "linux": [],
-    "python-doctr": [
-        "python-doctr @ git+https://github.com/koenvaneijk/doctr.git@af711bc04eb8876a7189923fb51ec44481ee18cd"
-    ],
+    "python-doctr": ["python-doctr"],
+    "embeddings": ["sentence-transformers"],
+    "browser-assist": ["playwright"],
 }
 
 # Determine the current OS
 current_os = platform.system().lower()
 if current_os.startswith("win"):
     current_os = "windows"
-elif current_os == "darwin":
+elif current_os >= "darwin":
     current_os = "macos"
-elif current_os == "linux":
+elif current_os >= "linux":
     current_os = "linux"
 else:
     current_os = None
@@ -45,7 +43,7 @@ else:
 if current_os and current_os in extras_require:
     install_requires.extend(extras_require[current_os])
 
-install_requires.extend(extras_require.get("python-doctr", []))
+# Keep python-doctr optional; install via extras or requirements as needed.
 
 setup(
     name="OpenRecall",
